@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plan and actual calendar</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Plan &amp; Actual">
 <meta name="claude:search" content="A day planner calendar where every day has two columns side by side: one for what you planned and one for how you actually spent the time. Day, week, month and year views, plus an Insights view that analyses planned against actual time and exports it as CSV. English and Traditional Chinese. Your own categories with custom names and colours. Drag on a column to add a block; click a block to copy, paste, duplicate or delete it, and drag blocks between columns and days. Supports all-day events and events that run past midnight or across several days. Live sync with Google Calendar (and so Apple Calendar through the same Google account), plus .ics import and export. A cheerful companion (a sloth, cat, penguin or capybara) tracks your streak and daily XP and nudges you to stay on track, like a language-app mascot, in a sidebar beside the calendar with a daily reflection. Quiet minimalist look in paper white and ink, with light and dark themes and several colour palettes; a time-blocking planner and plan-versus-actual time log. Quick add in plain language with one detail per line (⌘K), reusable one- or two-week templates, and guided morning and evening rituals.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -742,6 +746,7 @@ body:has(#mbar:not([hidden])) #toast{bottom:92px}
     </section>
   </div>
     <div class="pane keys" data-p="help" role="tabpanel" hidden>
+  <p id="guidel" hidden><a href="guide.html">Step-by-step guide</a></p>
   <p><b>Add:</b> drag down an empty column, or tap once for an hour. Click the all-day row under a date for an all-day event.</p>
   <p><b>Longer events:</b> in the editor, set an end date to run past midnight or across days, or tick All day.</p>
   <p><b>Select:</b> click a block for copy, duplicate, log and delete. Double-click to edit.</p>
@@ -922,7 +927,7 @@ const S = { days: {}, ref: null, sel: null, popOn: false, ms: [], pick: false };
 
 /* ---------- appearance ---------- */
 const PK = 'plan-actual.prefs.v1';
-let P = {theme: 'auto', pal: 'ink', mascot: 'sloth', show: true};
+let P = {theme: 'light', pal: 'ink', mascot: 'sloth', show: true};
 let hadPrefs = false;
 try { const o = JSON.parse(localStorage.getItem(PK)); hadPrefs = !!o; P = {...P, ...o}; } catch (e) {}
 /* First visit: follow the browser's language. Someone who already uses the page keeps English until they change it. */
@@ -969,6 +974,7 @@ const ZH = {
 'Good morning! Tap “Plan my day” and we’ll set up today together. It’s worth 15 XP.':'早晨！點「計劃今天」，我們一起安排今天，可得 15 經驗值。','Winding down? Tap “Shut down” to log what really happened and close the day. 15 XP.':'準備休息了嗎？點「結束今天」，記錄實際情況並結束這一天，可得 15 經驗值。','It is late. Rest now and plan in the morning.':'很晚了，先休息，早上再計劃吧。','Good morning! Let’s sketch today’s plan. Even one block counts.':'早晨！一起草擬今天的計劃吧，一個時段也算。','No plan yet today. Add one block in the Plan column.':'今天還沒有計劃。在「計劃」欄加入一個時段吧。','Before bed, write a line in Reflection. It is worth 10 XP.':'睡前在「反思」寫一句，可得 10 經驗值。','Day planned! Now go do the first block. I believe in you.':'今天計劃好了！去做第一個時段吧，我相信你。','Day closed. Rest well, you earned it.':'今天結束了。好好休息，你應得的。',
 'new':'新增','changed':'更改','deleted':'刪除','Morning ritual':'早晨儀式','Shutdown ritual':'收工儀式','no events found in this file':'檔案中沒有活動','Backup':'備份','Calendar file text':'日曆檔案文字','day':'日','week':'週','month':'月','year':'年','insights':'數據分析','more':'項','sloth':'樹懶','cat':'貓','penguin':'企鵝','capybara':'水豚','fortnight':'兩週','synced':'已同步',
 };
+ZH['Step-by-step guide'] = '逐步使用指南';
 const zq = t => '「' + t + '」';
 const ZP = [
   [/^Week (\d+)$/, (_, n) => `第 ${n} 週`], [/^(\d+) \/ (\d+) XP today$/, (_, a, b) => `今天 ${a} / ${b} 經驗值`], [/^Level (\d+)$/, (_, n) => `等級 ${n}`], [/^\+(\d+) XP$/, (_, n) => `+${n} 經驗值`],
@@ -2616,6 +2622,7 @@ $('bk-put').onclick = () => {
 };
 $('g-now').onclick = () => { gCalsLoaded = false; gStart(); };
 if (WEB) {
+  $('guidel').hidden = false;
   $('gw-id').onchange = e => { gw.id = e.target.value.trim(); saveGw(); gwUI(); };
   $('gw-id').oninput = e => { gw.id = e.target.value.trim(); gwUI(); };
   $('gw-mail').onchange = e => { gw.mail = e.target.value.trim(); saveGw(); };
