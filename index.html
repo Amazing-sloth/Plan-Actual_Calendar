@@ -1966,7 +1966,7 @@ const gHash = (d, k, b) => JSON.stringify([d, k, b.t, b.s, b.e, span(b), !!b.ad,
 /* Outside Claude (your own web address) the page talks to Google itself:
    Google Identity Services for sign-in, then the Calendar API, and a private app file in Google Drive for everything else. */
 const WEB = !window.claude?.use && /^https?:$/.test(location.protocol);
-const GOOGLE_CLIENT_ID = ''; // from Google Cloud, ends in .apps.googleusercontent.com. It is not a secret.
+const GOOGLE_CLIENT_ID = '39945192283-sg56628cj4hea0r761atm6j7fhi7jduo.apps.googleusercontent.com'; // from Google Cloud, ends in .apps.googleusercontent.com. It is not a secret.
 const GWK = 'plan-actual.google.v1';
 let gw = {}; try { gw = JSON.parse(localStorage.getItem(GWK)) || {}; } catch (e) {}
 const saveGw = () => { try { localStorage.setItem(GWK, JSON.stringify(gw)); } catch (e) {} };
